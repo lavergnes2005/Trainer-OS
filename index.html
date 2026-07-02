@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <title>Trainer OS</title>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="/TrainerOS/manifest.webmanifest">
+
+  <!-- Theme color (matches topbar) -->
+  <meta name="theme-color" content="#1c1d1b">
+
+  <!-- Apple PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TrainerOS">
+  <link rel="apple-touch-icon" href="/TrainerOS/icons/apple-touch-icon.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/TrainerOS/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/TrainerOS/icons/favicon-16.png">
+
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+
+<div id="app">
+
+  <div class="topbar">
+    <span class="brand">Trainer OS</span>
+    <button id="btn-print" class="primary">Print Workout Card</button>
+    <button id="btn-assessments">Assessments</button>
+    <button id="btn-history">History</button>
+    <button id="btn-library">Exercise Library</button>
+    <span class="topbar-spacer"></span>
+    <span id="save-status" class="save-status" title="All changes save automatically">Saved</span>
+    <div class="topbar-overflow">
+      <button id="btn-more" class="ghost" aria-haspopup="true" aria-expanded="false" title="Backup &amp; restore">⋯</button>
+      <div class="overflow-menu" id="overflow-menu">
+        <button id="btn-backup">Export Backup</button>
+        <button id="btn-restore">Import Backup</button>
+        <div class="overflow-divider"></div>
+        <button id="btn-restore-points">Restore Points</button>
+        <div class="overflow-divider"></div>
+        <button id="btn-diagnostics">Diagnostics</button>
+        <div class="overflow-note" id="last-backup-note">No backup yet</div>
+      </div>
+    </div>
+    <input type="file" id="file-restore" accept="application/json" style="display:none;">
+  </div>
+
+  <div class="layout">
+    <div class="panel panel-left" id="panel-clients">
+      <h2>Clients</h2>
+      <div id="client-list"></div>
+      <button class="add-client-btn" id="btn-add-client">+ Add client</button>
+    </div>
+
+    <div class="panel panel-center" id="panel-center">
+      <div class="empty-state">Select a client, or add a new one, to get started.</div>
+    </div>
+
+    <div class="panel panel-right" id="panel-right" style="display:none;">
+      <div class="right-section">
+        <h2>Programming Changes</h2>
+        <p class="hint">e.g. "Increase leg press," "Remove SLDL," "Add split squat." Archived into Program History on reprint.</p>
+        <textarea id="field-programmingChanges" placeholder="Notes for next program revision..."></textarea>
+      </div>
+      <div class="right-section">
+        <h2>Conversation Notes</h2>
+        <p class="hint">e.g. "Vacation," "Grandkids," "Zoom session." Folded into the client journal on reprint.</p>
+        <textarea id="field-conversationNotes" placeholder="Life / conversation reminders..."></textarea>
+      </div>
+      <div class="right-section">
+        <h2>Next Review</h2>
+        <input type="date" id="field-nextReview" style="width:100%; padding:0.4rem 0.5rem; border:1px solid var(--line); border-radius:6px; font-family:inherit;">
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="modal-root"></div>
+
+</div><!-- #app -->
+
+<div id="print-card-overlay"></div>
+
+<!-- Load order: utils and state first (no dependencies),
+     then storage/render/modals (depend on state+utils),
+     then feature modules, then app.js last (calls init). -->
+<script src="js/utils.js"></script>
+<script src="js/state.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/render.js"></script>
+<script src="js/history.js"></script>
+<script src="js/assessments.js"></script>
+<script src="js/exerciseLibrary.js"></script>
+<script src="js/print.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
+
+</body>
+</html>
