@@ -6,10 +6,6 @@
 Visualize measurements and assessment trends over time.
 Data already captured in `client.measurements` and `client.assessmentHistory`.
 
-### Exercise Autocomplete
-As user types in the exercise field, suggest from `state.library`.
-Hook point: `renderProgramRows()` in render.js.
-
 ### Smart Progression Suggestions
 When a prescription is updated, suggest the next logical step
 based on the progression rule field and history.

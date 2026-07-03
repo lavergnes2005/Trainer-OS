@@ -508,6 +508,60 @@ table.program input:focus, table.program textarea:focus {
 
 .entry-card dd { margin: 0.1rem 0 0; }
 
+.ex-pick-section-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0.9rem 0 0.4rem;
+}
+
+.ex-pick-section-label:first-child { margin-top: 0; }
+
+.ex-pick-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.4rem;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.ex-pick-item:hover,
+.ex-pick-item:focus {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.ex-pick-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ex-pick-pattern {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.ex-pick-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+#picker-results {
+  max-height: 42vh;
+  overflow-y: auto;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

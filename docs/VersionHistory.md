@@ -1,6 +1,19 @@
 # Trainer OS — Version History
 
-## v2.2 (Current)
+## v3.1 (Current)
+- Exercise picker: "+ Add exercise" now opens a search-first modal instead
+  of inserting a blank row
+- Comprehensive seed exercise library (~165 exercises across 15 movement
+  patterns: Squat, Hip Hinge, Horizontal/Vertical Push, Horizontal/Vertical
+  Pull, Carry, Core, Balance, Mobility, Rotational, Power, Isolation,
+  Calisthenics, Advanced Calisthenics)
+- Seed library moved to its own module (js/exerciseData.js)
+- Recent Exercises section in the picker, tracked per-device
+- "+ Add custom exercise" preserved inside the picker for blank rows
+- Existing installs auto-merge new default exercises without touching
+  edits or custom additions (library version migration)
+
+## v2.2
 - Rolling restore points system (10-point rolling history, debounced 30s)
 - Restore points UI under ⋯ menu
 - Restore safety: current state saved before any restore

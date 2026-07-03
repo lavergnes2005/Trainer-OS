@@ -14,13 +14,16 @@ function loadState() {
   try {
     const rawClients = localStorage.getItem(STORAGE_KEY);
     const rawLibrary = localStorage.getItem(LIBRARY_KEY);
+    const rawRecent  = localStorage.getItem(RECENT_EX_KEY);
     state.clients = rawClients ? JSON.parse(rawClients) : [];
     state.library = rawLibrary ? JSON.parse(rawLibrary) : [];
+    state.recentExerciseIds = rawRecent ? JSON.parse(rawRecent) : [];
   } catch (e) {
     console.error("[TrainerOS] Failed to load state:", e);
     // Show recovery UI — never fail silently
     state.clients = [];
     state.library = [];
+    state.recentExerciseIds = [];
     // Defer until DOM is ready
     setTimeout(() => {
       errorDialog(
@@ -47,6 +50,15 @@ function saveState(showToast = true) {
       "Trainer OS could not save your changes. Your device storage may be full.",
       "Export a backup immediately to preserve your data, then free up storage space and try again."
     );
+  }
+}
+
+function saveRecentExercises() {
+  try {
+    localStorage.setItem(RECENT_EX_KEY, JSON.stringify(state.recentExerciseIds));
+  } catch (e) {
+    // Non-critical UX helper — fail silently rather than interrupt the trainer.
+    console.error("[TrainerOS] Failed to save recent exercises:", e);
   }
 }
 
@@ -291,7 +303,24 @@ function importBackup(file) {
 /* ---------- Library seeding ---------- */
 
 async function seedLibraryIfEmpty() {
-  if (state.library.length > 0) return;
-  state.library = DEFAULT_EXERCISE_LIBRARY.map(ex => ({ ...ex }));
+  const storedVersion = Number(localStorage.getItem(LIBRARY_VERSION_KEY) || 0);
+
+  if (state.library.length === 0) {
+    // Fresh install — seed the full default library.
+    state.library = DEFAULT_EXERCISE_LIBRARY.map(ex => ({ ...ex }));
+  } else if (storedVersion < LIBRARY_VERSION) {
+    // Existing install on an older library — merge in any new default
+    // exercises by id, leaving existing entries (including any the
+    // trainer edited or added themselves) untouched.
+    const existingIds = new Set(state.library.map(ex => ex.id));
+    const newDefaults = DEFAULT_EXERCISE_LIBRARY.filter(ex => !existingIds.has(ex.id));
+    if (newDefaults.length > 0) {
+      state.library.push(...newDefaults.map(ex => ({ ...ex })));
+    }
+  } else {
+    return;
+  }
+
+  localStorage.setItem(LIBRARY_VERSION_KEY, String(LIBRARY_VERSION));
   saveState(false);
 }

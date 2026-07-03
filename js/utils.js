@@ -3,7 +3,7 @@
    No DOM dependencies except toast() and errorDialog().
    ============================================================ */
 
-const APP_VERSION = "3.0.1";
+const APP_VERSION = "3.1.0";
 
 function uid(prefix = "id") {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;

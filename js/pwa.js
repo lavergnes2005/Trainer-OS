@@ -8,7 +8,7 @@
 async function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   try {
-    const reg = await navigator.serviceWorker.register("/TrainerOS/service-worker.js");
+    const reg = await navigator.serviceWorker.register("/Trainer-OS/service-worker.js");
 
     reg.addEventListener("updatefound", () => {
       const newWorker = reg.installing;

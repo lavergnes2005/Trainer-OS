@@ -195,9 +195,7 @@ function attachCenterPanelListeners(client) {
   document.getElementById("field-motivators").addEventListener("input", e => { client.motivators = e.target.value; scheduleAutosave(); });
 
   document.getElementById("btn-add-row").addEventListener("click", () => {
-    client.currentProgram.push(createBlankProgramRow());
-    renderProgramRows(client);
-    scheduleAutosave();
+    openExercisePickerModal(client);
   });
 
   document.getElementById("btn-delete-client").addEventListener("click", () => {

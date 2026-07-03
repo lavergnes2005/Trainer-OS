@@ -5,32 +5,33 @@
    manifest. Silent background updates with user notification.
    ============================================================ */
 
-const CACHE_VERSION  = "traineros-v3.0";
-const CACHE_FALLBACK = "/TrainerOS/";
+const CACHE_VERSION  = "traineros-v3.2";
+const CACHE_FALLBACK = "/Trainer-OS/";
 
 /* All files that make up the app shell. */
 const APP_SHELL = [
-  "/TrainerOS/",
-  "/TrainerOS/index.html",
-  "/TrainerOS/manifest.webmanifest",
-  "/TrainerOS/css/app.css",
-  "/TrainerOS/css/print.css",
-  "/TrainerOS/js/utils.js",
-  "/TrainerOS/js/state.js",
-  "/TrainerOS/js/storage.js",
-  "/TrainerOS/js/modals.js",
-  "/TrainerOS/js/render.js",
-  "/TrainerOS/js/history.js",
-  "/TrainerOS/js/assessments.js",
-  "/TrainerOS/js/exerciseLibrary.js",
-  "/TrainerOS/js/print.js",
-  "/TrainerOS/js/app.js",
-  "/TrainerOS/js/pwa.js",
-  "/TrainerOS/icons/icon-192.png",
-  "/TrainerOS/icons/icon-512.png",
-  "/TrainerOS/icons/apple-touch-icon.png",
-  "/TrainerOS/icons/favicon-32.png",
-  "/TrainerOS/icons/favicon-16.png",
+  "/Trainer-OS/",
+  "/Trainer-OS/index.html",
+  "/Trainer-OS/manifest.webmanifest",
+  "/Trainer-OS/css/app.css",
+  "/Trainer-OS/css/print.css",
+  "/Trainer-OS/js/utils.js",
+  "/Trainer-OS/js/exerciseData.js",
+  "/Trainer-OS/js/state.js",
+  "/Trainer-OS/js/storage.js",
+  "/Trainer-OS/js/modals.js",
+  "/Trainer-OS/js/render.js",
+  "/Trainer-OS/js/history.js",
+  "/Trainer-OS/js/assessments.js",
+  "/Trainer-OS/js/exerciseLibrary.js",
+  "/Trainer-OS/js/print.js",
+  "/Trainer-OS/js/app.js",
+  "/Trainer-OS/js/pwa.js",
+  "/Trainer-OS/icons/icon-192.png",
+  "/Trainer-OS/icons/icon-512.png",
+  "/Trainer-OS/icons/apple-touch-icon.png",
+  "/Trainer-OS/icons/favicon-32.png",
+  "/Trainer-OS/icons/favicon-16.png",
 ];
 
 /* ---------- Install: cache the app shell ---------- */
