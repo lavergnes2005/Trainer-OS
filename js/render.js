@@ -100,7 +100,7 @@ function renderCenterPanel() {
           <tr>
             <th style="width:22%">Exercise</th>
             <th style="width:20%">Prescription</th>
-            <th style="width:28%">Progression Rule</th>
+            <th style="width:28%">Alternate Exercise</th>
             <th style="width:28%">Coaching Cue</th>
             <th class="row-actions"></th>
           </tr>
@@ -127,7 +127,7 @@ function renderProgramRows(client) {
       <tr data-row-index="${i}">
         <td data-label="Exercise"><textarea data-field="exercise" rows="1">${escapeHtml(row.exercise)}</textarea></td>
         <td data-label="Prescription"><textarea data-field="currentPrescription" rows="1">${escapeHtml(row.currentPrescription)}</textarea></td>
-        <td data-label="Progression Rule"><textarea data-field="progressionRule" rows="1">${escapeHtml(row.progressionRule)}</textarea></td>
+        <td data-label="Alternate Exercise"><textarea data-field="progressionRule" rows="1">${escapeHtml(row.progressionRule)}</textarea></td>
         <td data-label="Coaching Cue"><textarea data-field="coachingCue" rows="1">${escapeHtml(row.coachingCue)}</textarea></td>
         <td class="row-actions"><button data-remove-row="${i}" title="Remove exercise">✕</button></td>
       </tr>

@@ -14,7 +14,7 @@ const MAX_RECENT_EXERCISES = 8;
 /* Bump LIBRARY_VERSION whenever DEFAULT_EXERCISE_LIBRARY grows — existing
    installs get any new default exercises merged in without touching their
    own edits or custom additions. See seedLibraryIfEmpty() in storage.js. */
-const LIBRARY_VERSION       = 2;
+const LIBRARY_VERSION       = 3;
 
 const ASSESSMENT_FIELDS = [
   { key: "weight",           label: "Weight" },

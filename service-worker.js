@@ -5,7 +5,7 @@
    manifest. Silent background updates with user notification.
    ============================================================ */
 
-const CACHE_VERSION  = "traineros-v3.2";
+const CACHE_VERSION  = "traineros-v3.3";
 const CACHE_FALLBACK = "/Trainer-OS/";
 
 /* All files that make up the app shell. */

@@ -197,7 +197,7 @@ function insertExerciseIntoProgram(client, libraryExercise) {
     movementPattern:     libraryExercise.movementPattern || "",
     exercise:            libraryExercise.name || "",
     currentPrescription: libraryExercise.defaultPrescription || "",
-    progressionRule:     libraryExercise.progression || "",
+    progressionRule:     libraryExercise.commonSubstitute || "",
     substitute:          libraryExercise.commonSubstitute || "",
     coachingCue:         libraryExercise.coachingCue || "",
   });

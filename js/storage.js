@@ -309,9 +309,21 @@ async function seedLibraryIfEmpty() {
     // Fresh install — seed the full default library.
     state.library = DEFAULT_EXERCISE_LIBRARY.map(ex => ({ ...ex }));
   } else if (storedVersion < LIBRARY_VERSION) {
-    // Existing install on an older library — merge in any new default
-    // exercises by id, leaving existing entries (including any the
-    // trainer edited or added themselves) untouched.
+    // Existing install on an older library.
+    const defaultsById = new Map(DEFAULT_EXERCISE_LIBRARY.map(ex => [ex.id, ex]));
+
+    // 1) Backfill fields (e.g. commonSubstitute) that were blank in an
+    //    older seed but are populated in the current defaults. Only
+    //    touches fields the trainer had no way to edit themselves, so
+    //    nothing they've customized gets overwritten.
+    state.library.forEach(existing => {
+      const def = defaultsById.get(existing.id);
+      if (def && !existing.commonSubstitute && def.commonSubstitute) {
+        existing.commonSubstitute = def.commonSubstitute;
+      }
+    });
+
+    // 2) Merge in any new default exercises not already present.
     const existingIds = new Set(state.library.map(ex => ex.id));
     const newDefaults = DEFAULT_EXERCISE_LIBRARY.filter(ex => !existingIds.has(ex.id));
     if (newDefaults.length > 0) {

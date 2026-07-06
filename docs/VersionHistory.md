@@ -1,6 +1,13 @@
 # Trainer OS — Version History
 
-## v3.1 (Current)
+## v3.1.1 (Current)
+- "Progression Rule" field on program rows renamed to "Alternate Exercise"
+  and now fills with a same-movement-pattern substitute exercise instead
+  of a progression sentence when added via the picker
+- All 164 seed library exercises now have a populated Common Substitute
+- Existing installs backfill the new substitute values automatically
+
+## v3.1
 - Exercise picker: "+ Add exercise" now opens a search-first modal instead
   of inserting a blank row
 - Comprehensive seed exercise library (~165 exercises across 15 movement
